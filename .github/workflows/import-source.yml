@@ -1,0 +1,28 @@
+name: import-source
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载源码包
+        run: curl -L --retry 5 --retry-all-errors -o "$RUNNER_TEMP/src.zip" "https://aka.doubaocdn.com/s/gdBJV8SRWz"
+
+      - name: 解压并提交
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/src"
+          unzip -o "$RUNNER_TEMP/src.zip" -d "$RUNNER_TEMP/src"
+          rsync -a --exclude '.github' "$RUNNER_TEMP/src/" "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "ruidong812"
+          git config user.email "ruidong812@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "chore: 导入 LT1850 示教器模拟器源码（首版）"; fi
+          git push
