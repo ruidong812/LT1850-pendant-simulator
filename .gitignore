@@ -1,0 +1,23 @@
+# 运行存档（含示教点、程序、全局变量），不入库
+user_data.json
+
+# 打包产物
+build/
+dist/
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志与临时导出
+*.log
